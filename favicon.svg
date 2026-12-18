@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="16" fill="#e31e24"/>
+  
+  <!-- ACA monogram -->
+  <text x="16" y="22" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle" letter-spacing="-1">ACA</text>
+  
+  <!-- Small architectural element -->
+  <path d="M8 24 L8 16 L12 14 L16 16 L20 14 L24 16 L24 24 Z" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"/>
+  <line x1="16" y1="16" x2="16" y2="24" stroke="white" stroke-width="1.5" opacity="0.6"/>
+  <line x1="10" y1="20" x2="22" y2="20" stroke="white" stroke-width="1" opacity="0.4"/>
+</svg>

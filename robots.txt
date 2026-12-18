@@ -1,0 +1,20 @@
+# Robots.txt for AutoCAD Architecture Landing Page
+# Replace SEU_DOMINIO.COM with your actual domain
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://SEU_DOMINIO.COM/sitemap.xml
+
+# Disallow admin/private areas (if any)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /*.md$
+Disallow: /.htaccess
+Disallow: /netlify.toml
+Disallow: /robots.txt
+
+# Crawl-delay for polite bots (optional)
+Crawl-delay: 10

@@ -1,0 +1,196 @@
+{
+  "name": "ACA Ebook - Lead Magnet Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aca-ebook-lead",
+        "responseMode": "responseNode",
+        "options": {
+          "cors": true
+        }
+      },
+      "id": "1",
+      "name": "Webhook - Form Submit",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "aca-ebook-lead"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.email}}",
+              "operation": "regexMatch",
+              "value2": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Validar E-mail",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Adicionar metadados\nreturn [{\n  json: {\n    ...$json,\n    lead_source: 'landing-aca-ebook',\n    lead_status: 'new',\n    created_at: new Date().toISOString(),\n    utm_source: $json.utm_source || 'direct',\n    utm_medium: $json.utm_medium || 'organic',\n    utm_campaign: $json.utm_campaign || 'aca-ebook',\n    utm_content: $json.utm_content || null,\n    utm_term: $json.utm_term || null\n  }\n}];"
+      },
+      "id": "3",
+      "name": "Enriquecer Lead",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [750, 200]
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "createOrUpdate",
+        "email": "={{$json.email}}",
+        "additionalFields": {
+          "firstName": "",
+          "tags": ["aca-ebook", "lead-magnet", "={{$json.utm_source}}"],
+          "customFields": {
+            "utm_source": "={{$json.utm_source}}",
+            "utm_medium": "={{$json.utm_medium}}",
+            "utm_campaign": "={{$json.utm_campaign}}",
+            "lead_source": "landing-aca-ebook"
+          }
+        }
+      },
+      "id": "4",
+      "name": "ActiveCampaign - Criar/Atualizar Contato",
+      "type": "n8n-nodes-base.activeCampaign",
+      "typeVersion": 1,
+      "position": [1000, 100],
+      "credentials": {
+        "activeCampaignApi": "ActiveCampaign Credentials"
+      }
+    },
+    {
+      "parameters": {
+        "resource": "contactAutomation",
+        "operation": "add",
+        "contactId": "={{$json.id}}",
+        "automationId": "AUTOMAÇÃO_BOAS_VINDAS_ID"
+      },
+      "id": "5",
+      "name": "ActiveCampaign - Add to Automation",
+      "type": "n8n-nodes-base.activeCampaign",
+      "typeVersion": 1,
+      "position": [1250, 100],
+      "credentials": {
+        "activeCampaignApi": "ActiveCampaign Credentials"
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "contato@arquiteturadigital.com.br",
+        "fromName": "Arquitetura Digital",
+        "toEmail": "={{$json.email}}",
+        "subject": "🎁 Seu ebook AutoCAD Architecture chegou! (PDF + 3 Templates)",
+        "text": "Olá,\n\nSeu material está pronto para download:\n\n📥 Link: https://seu-dominio.com/download/aca-ebook.zip\n\nO ZIP contém:\n• ebook-aca-completo.pdf (52 páginas)\n• template-residencial-nbr.dwt\n• template-comercial.dwt\n• template-detalhamento.dwt\n• plot-style-nbr.ctb\n• palettes-aca.atc\n\nQualquer dúvida, só responder este e-mail.\n\nAbraços,\nEquipe Arquitetura Digital",
+        "html": "<p>Olá,</p><p>Seu material está pronto para download:</p><p><a href=\"https://seu-dominio.com/download/aca-ebook.zip\" style=\"background:#e31e24;color:white;padding:12px 24px;border-radius:6px;text-decoration:none;display:inline-block;\">📥 Baixar Ebook + Templates</a></p><p>O ZIP contém:<br>• ebook-aca-completo.pdf (52 páginas)<br>• template-residencial-nbr.dwt<br>• template-comercial.dwt<br>• template-detalhamento.dwt<br>• plot-style-nbr.ctb<br>• palettes-aca.atc</p><p>Qualquer dúvida, só responder este e-mail.</p><p>Abraços,<br>Equipe Arquitetura Digital</p>"
+      },
+      "id": "6",
+      "name": "SendGrid - Email Entrega",
+      "type": "n8n-nodes-base.sendGrid",
+      "typeVersion": 1,
+      "position": [1000, 300],
+      "credentials": {
+        "sendGridApi": "SendGrid Credentials"
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "// Log no Google Sheets (opcional)\nreturn [{ json: { ...$json, sheet_logged: true } }];"
+      },
+      "id": "7",
+      "name": "Google Sheets - Log Lead",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1000, 500]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Log erro\nconsole.error('Lead inválido:', $json);\nreturn [{ json: { success: false, error: 'E-mail inválido' } }];"
+      },
+      "id": "8",
+      "name": "Erro - E-mail Inválido",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [750, 400]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseCode": 200,
+        "responseData": {
+          "json": {
+            "success": true,
+            "message": "Ebook enviado! Verifique seu e-mail (inclua spam)."
+          }
+        }
+      },
+      "id": "9",
+      "name": "Resposta Sucesso",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseCode": 400,
+        "responseData": {
+          "json": {
+            "success": false,
+            "error": "E-mail inválido. Por favor, insira um e-mail válido."
+          }
+        }
+      },
+      "id": "10",
+      "name": "Resposta Erro",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1000, 400]
+    }
+  ],
+  "connections": {
+    "Webhook - Form Submit": {
+      "main": [[{ "node": "Validar E-mail", "type": "main", "index": 0 }]]
+    },
+    "Validar E-mail": {
+      "main": [
+        [{ "node": "Enriquecer Lead", "type": "main", "index": 0 }],
+        [{ "node": "Erro - E-mail Inválido", "type": "main", "index": 0 }]
+      ]
+    },
+    "Enriquecer Lead": {
+      "main": [
+        [
+          { "node": "ActiveCampaign - Criar/Atualizar Contato", "type": "main", "index": 0 },
+          { "node": "SendGrid - Email Entrega", "type": "main", "index": 0 },
+          { "node": "Google Sheets - Log Lead", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "ActiveCampaign - Criar/Atualizar Contato": {
+      "main": [[{ "node": "ActiveCampaign - Add to Automation", "type": "main", "index": 0 }]]
+    },
+    "SendGrid - Email Entrega": {
+      "main": [[{ "node": "Resposta Sucesso", "type": "main", "index": 0 }]]
+    },
+    "Erro - E-mail Inválido": {
+      "main": [[{ "node": "Resposta Erro", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "id": "1"
+}

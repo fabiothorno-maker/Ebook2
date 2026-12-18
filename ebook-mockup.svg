@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- Background -->
+  <rect width="400" height="500" fill="#f8f9fa"/>
+  
+  <!-- Book 3D effect -->
+  <g transform="translate(50, 30)">
+    <!-- Book cover -->
+    <rect x="0" y="0" width="300" height="400" rx="4" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+    
+    <!-- Book spine 3D -->
+    <path d="M300,0 L315,-15 L315,385 L300,400 Z" fill="#e5e7eb"/>
+    <path d="M315,-15 L315,385" stroke="#d1d5db" stroke-width="0.5"/>
+    
+    <!-- Book pages 3D -->
+    <path d="M0,400 L15,385 L315,385 L300,400 Z" fill="#f3f4f6"/>
+    <path d="M2,398 L14,384 L310,384 L298,398 Z" fill="#e5e7eb" opacity="0.3"/>
+    
+    <!-- Cover design -->
+    <g transform="translate(20, 40)">
+      <!-- Autodesk-style red bar -->
+      <rect x="0" y="0" width="260" height="8" rx="4" fill="#e31e24"/>
+      
+      <!-- Title -->
+      <text x="130" y="80" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#1a1a2e" text-anchor="middle">AutoCAD</text>
+      <text x="130" y="115" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#e31e24" text-anchor="middle">Architecture</text>
+      
+      <!-- Subtitle -->
+      <text x="130" y="160" font-family="system-ui, sans-serif" font-size="16" fill="#6b7280" text-anchor="middle">Guia Prático para Arquitetos</text>
+      <text x="130" y="185" font-family="system-ui, sans-serif" font-size="14" fill="#9ca3af" text-anchor="middle">Do AutoCAD 2D ao BIM Nativo</text>
+      
+      <!-- Divider -->
+      <line x1="80" y1="210" x2="180" y2="210" stroke="#e31e24" stroke-width="3" stroke-linecap="round"/>
+      
+      <!-- Features -->
+      <g font-family="system-ui, sans-serif" font-size="14" fill="#374151">
+        <text x="50" y="250" text-anchor="start">✓  52 páginas de conteúdo prático</text>
+        <text x="50" y="285" text-anchor="start">✓  15 tutoriais passo a passo</text>
+        <text x="50" y="320" text-anchor="start">✓  3 templates profissionais (DWT)</text>
+        <text x="50" y="355" text-anchor="start">✓  Estilos de plotagem (CTB)</text>
+        <text x="50" y="390" text-anchor="start">✓  Paletas de ferramentas (ATC)</text>
+      </g>
+      
+      <!-- Bottom badge -->
+      <rect x="50" y="420" width="160" height="36" rx="18" fill="#e31e24"/>
+      <text x="130" y="444" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="white" text-anchor="middle">100% GRATUITO</text>
+    </g>
+  </g>
+  
+  <!-- Shadow -->
+  <ellipse cx="200" cy="465" rx="120" ry="15" fill="#000" opacity="0.1"/>
+</svg>
