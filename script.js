@@ -10,7 +10,7 @@
   // CONFIGURAÇÃO
   // ========================================
   const CONFIG = {
-    apiEndpoint: 'https://seu-webhook-ou-api.com/lead', // SUBSTITUA PELA SUA URL
+    apiEndpoint: 'https://mndc.app.n8n.cloud/webhook/aca-ebook-teste',
     formSelectors: ['#ebook-form', '#ebook-form-bottom'],
     toastDuration: 5000,
     lazyLoadRootMargin: '100px',
